@@ -253,6 +253,9 @@ void AddInfoBarsIfNecessary(BrowserWindowInterface* browser,
   infobars::ContentInfoBarManager* infobar_manager =
       infobars::ContentInfoBarManager::FromWebContents(web_contents);
 
+  // Rustmium ships without Google API keys on purpose (no Google sync or Google-keyed services);
+  // the "Google API keys are missing" bar only tells the person about a choice Rustmium made.
+#if 0
   if (!google_apis::HasAPIKeyConfigured()) {
     if (infobars::IsInfoBarMigrated(
             infobars::InfoBarDelegate::GOOGLE_API_KEYS_INFOBAR_DELEGATE)) {
@@ -266,6 +269,7 @@ void AddInfoBarsIfNecessary(BrowserWindowInterface* browser,
       GoogleApiKeysInfoBarDelegate::Create(infobar_manager);
     }
   }
+#endif
 
   if (ObsoleteSystem::IsObsoleteNowOrSoon()) {
     PrefService* local_state = g_browser_process->local_state();

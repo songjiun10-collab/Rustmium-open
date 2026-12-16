@@ -218,7 +218,10 @@ std::string ProtocolSerializerJSON::Serialize(
       }
     }
 
-    if (app.ping) {
+    // Rustmium: no "ping" node. It carries active and roll-call day counts and a freshness id that Google uses to
+    // count users; an update check works without it.
+    constexpr bool kRustmiumSendPing = false;
+    if (kRustmiumSendPing && app.ping) {
       const auto& ping = *app.ping;
       base::DictValue ping_node;
       if (!ping.ping_freshness.empty()) {

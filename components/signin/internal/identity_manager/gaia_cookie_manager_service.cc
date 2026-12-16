@@ -921,9 +921,9 @@ void GaiaCookieManagerService::set_ignore_missing_gaia_cookies_for_testing(
 }
 
 void GaiaCookieManagerService::StartFetchingListAccounts() {
-  gaia_auth_fetcher_ =
-      signin_client_->CreateGaiaAuthFetcher(this, requests_.front().source());
-  gaia_auth_fetcher_->StartListAccounts();
+  // Rustmium: no request to accounts.google.com/ListAccounts. Rustmium has no Google sign-in, so it answers "no accounts"
+  // itself (an empty response parses as an empty list) instead of asking Google which accounts this browser holds.
+  OnListAccountsSuccess(std::string());
 }
 
 void GaiaCookieManagerService::StartSetAccounts() {

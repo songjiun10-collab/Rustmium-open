@@ -143,8 +143,31 @@ void DeleteOldComponents(const base::FilePath& user_data_dir) {
 
 }  // namespace
 
+// Rustmium: only the components a browser needs to play protected video and to check certificates, plus the ad
+// filter ruleset (subresource filter). Everything else (optimization hints, Privacy Sandbox attestations, media engagement,
+// AI models, crowd deny, origin trials, ...) is never registered, so it is never fetched from Google.
+constexpr bool kRustmiumMinimalComponents = true;
+
 void RegisterComponentsForUpdate() {
   auto* const cus = g_browser_process->component_updater();
+
+  if (kRustmiumMinimalComponents) {
+#if BUILDFLAG(ENABLE_WIDEVINE_CDM_COMPONENT)
+    RegisterWidevineCdmComponent(cus);
+#endif  // BUILDFLAG(ENABLE_WIDEVINE_CDM_COMPONENT)
+    RegisterSubresourceFilterComponent(cus);
+#if !BUILDFLAG(IS_CHROMEOS)
+    component_updater::RegisterCRLSetComponent(cus);
+#endif  // !BUILDFLAG(IS_CHROMEOS)
+    MaybeRegisterPKIMetadataComponent(cus);
+    base::FilePath rustmium_path;
+    if (base::PathService::Get(chrome::DIR_USER_DATA, &rustmium_path)) {
+      base::ThreadPool::PostTask(
+          FROM_HERE, {base::TaskPriority::BEST_EFFORT, base::MayBlock()},
+          base::BindOnce(&DeleteOldComponents, rustmium_path));
+    }
+    return;
+  }
 
 #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC)
   RegisterRecoveryImprovedComponent(cus, g_browser_process->local_state());
@@ -190,7 +213,7 @@ void RegisterComponentsForUpdate() {
 
 #if !BUILDFLAG(IS_ANDROID)
   RegisterAutofillCustomFormControlScriptsComponent(cus);
-  RegisterDictationConnectorComponent(cus);
+  // Rustmium: no Dictation Connector (Google voice typing); the component is never downloaded or loaded.
   RegisterIwaKeyDistributionComponent(cus);
   RegisterZxcvbnDataComponent(cus);
 #endif  // !BUILDFLAG(IS_ANDROID)

@@ -98,6 +98,8 @@ constexpr uint8_t kManifestPublicKeySHA256[32] = {
     0xfa, 0x5d, 0xd4, 0x55, 0xf7, 0x95, 0x88, 0xff, 0xfd, 0x8a};
 static_assert(std::size(kManifestPublicKeySHA256) == crypto::hash::kSha256Size);
 
+constexpr bool kRustmiumNoOnDeviceModels = true;
+
 BASE_FEATURE(kModelManifestChannelFeature,
              "ModelManifestChannel",
              base::FEATURE_DISABLED_BY_DEFAULT);
@@ -443,7 +445,8 @@ class ManifestProviderImpl final : public optimization_guide::ManifestProvider {
 
  private:
   void MaybeRegisterManifestComponent() {
-    if (manifest_registered_ || !g_browser_process) {
+    // Rustmium does not download Google's on-device AI models.
+    if (kRustmiumNoOnDeviceModels || manifest_registered_ || !g_browser_process) {
       return;
     }
 
@@ -752,7 +755,8 @@ class ManifestAssetManagerDelegateImpl final
                                  const std::string& component_name) override {
     CHECK_CURRENTLY_ON(content::BrowserThread::UI, base::NotFatalUntil::M161);
     update_tracker_.InvalidatePendingUpdate(public_key_hex);
-    if (!g_browser_process) {
+    // Rustmium does not download Google's on-device AI models.
+    if (kRustmiumNoOnDeviceModels || !g_browser_process) {
       return;
     }
 

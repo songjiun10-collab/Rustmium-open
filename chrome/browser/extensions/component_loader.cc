@@ -819,8 +819,8 @@ void ComponentLoader::AddDefaultComponentExtensionsWithBackgroundPages(
 
   AddAimEligibilityExtension();
   AddNewTabPageExtension();
-  AddGlicExtension();
-  AddContextualTasksExtension();
+  // Rustmium: Gemini in Chrome (Glic) and Contextual Tasks are Google AI surfaces Rustmium does not ship; their component
+  // extensions are never loaded.
 
 // http://crbug.com/41070702
 #if BUILDFLAG(GOOGLE_CHROME_BRANDING) && !BUILDFLAG(IS_CHROMEOS)

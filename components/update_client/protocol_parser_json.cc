@@ -20,6 +20,8 @@
 #include "base/version.h"
 #include "components/update_client/protocol_definition.h"
 #include "third_party/abseil-cpp/absl/strings/str_format.h"
+#include "url/gurl.h"
+#include "url/url_constants.h"
 
 namespace update_client {
 
@@ -125,6 +127,13 @@ base::expected<ProtocolParser::Operation, std::string> ParseOperation(
       GURL gurl(url.value());
       if (!gurl.is_valid()) {
         return base::unexpected("operation contains a malformed url");
+      }
+      // Rustmium: fetch over HTTPS only, so a network in the middle (public Wi-Fi) cannot see or block what is
+      // downloaded. A plain http:// mirror is upgraded to https://.
+      if (gurl.SchemeIs(url::kHttpScheme)) {
+        GURL::Replacements to_https;
+        to_https.SetSchemeStr(url::kHttpsScheme);
+        gurl = gurl.ReplaceComponents(to_https);
       }
       op.urls.push_back(gurl);
     }

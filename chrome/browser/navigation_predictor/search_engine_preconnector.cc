@@ -144,7 +144,8 @@ namespace features {
 // Feature to control preconnect to search.
 
 BASE_FEATURE(kPreconnectFromKeyedService, base::FEATURE_ENABLED_BY_DEFAULT);
-BASE_FEATURE(kPreconnectToSearch, base::FEATURE_ENABLED_BY_DEFAULT);
+// Rustmium: no idle connections to the search engine.
+BASE_FEATURE(kPreconnectToSearch, base::FEATURE_DISABLED_BY_DEFAULT);
 
 // Feature to control binding the receivers every time we attempt to
 // preconnect. This will trigger the destruction of the previous receiver
