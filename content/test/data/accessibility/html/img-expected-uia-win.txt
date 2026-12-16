@@ -1,0 +1,9 @@
+Document
+++Group IsControlElement=false
+++++Image Name='pipe'
+++++Text Name=' '
+++++Text Name=' '
+++++Text Name=' '
+++++Image Name='SVG face'
+++++Text Name=' '
+++++Image Name='clickable_image'

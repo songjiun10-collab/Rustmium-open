@@ -1,0 +1,32 @@
+{
+    "trace_processor_shell": {
+        "linux_arm64": {
+            "hash": "2f8792f3d64874d4324cddc2b92dca99db048575",
+            "full_remote_path": "perfetto-luci-artifacts/6ff067a989b7609a5887e26e966217db0f2d689a/linux-arm64/trace_processor_shell"
+        },
+        "win": {
+            "hash": "06dc4738cdba39bd7fb97f612f33dda3ee8d4704",
+            "full_remote_path": "chromium-telemetry/perfetto_binaries/trace_processor_shell/win/2fe94ef5bd4c65ba6eb0b926c2f259e1811c1812/trace_processor_shell.exe"
+        },
+        "linux_arm": {
+            "hash": "a209768645bb0291e7d4420f4aa5cd2afe23a6a6",
+            "full_remote_path": "perfetto-luci-artifacts/6ff067a989b7609a5887e26e966217db0f2d689a/linux-arm/trace_processor_shell"
+        },
+        "mac": {
+            "hash": "5df665c3834be9a2cc3f45fd1cc4f64814b64d36",
+            "full_remote_path": "perfetto-luci-artifacts/d64dfb7175a5e91d2d6308d4aefaf671da641cf3/mac-amd64/trace_processor_shell"
+        },
+        "mac_arm64": {
+            "hash": "3559a7f476a961df1fa4825c0cb6505616b97ecc",
+            "full_remote_path": "perfetto-luci-artifacts/6ff067a989b7609a5887e26e966217db0f2d689a/mac-arm64/trace_processor_shell"
+        },
+        "linux": {
+            "hash": "21ac1c5b918b25e4d7efd06cba35d5625cc5e302",
+            "full_remote_path": "chromium-telemetry/perfetto_binaries/trace_processor_shell/linux/2fe94ef5bd4c65ba6eb0b926c2f259e1811c1812/trace_processor_shell"
+        }
+    },
+    "power_profile.sql": {
+        "hash": "5bc5eae952c72d04403409a56838f66da13394d6",
+        "full_remote_path": "chrome-telemetry/perfetto_data/power_profile.sql/20200713T171147/power_profile.sql"
+    }
+}
