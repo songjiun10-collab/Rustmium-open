@@ -2500,12 +2500,22 @@ String Node::textContent(bool convert_brs_to_newlines,
     if (IsA<HTMLBRElement>(node) && convert_brs_to_newlines) {
       content.Append('\n');
     } else if (auto* text_node = DynamicTo<Text>(node)) {
-      content.Append(text_node->data());
-      // Only abridge text content when max_length is explicitly set.
-      if (max_length < UINT_MAX && content.length() > max_length) {
-        content.Resize(max_length);
-        break;
+      const String& data = text_node->data();
+      // A prefix followed by a long Text would otherwise materialize the
+      // entire suffix before truncating. Preserve the visitor's stop point,
+      // including the case where preceding BRs already exceeded the limit.
+      if (max_length != UINT_MAX) {
+        if (content.length() > max_length) {
+          content.Resize(max_length);
+          break;
+        }
+        const unsigned remaining = max_length - content.length();
+        if (data.length() > remaining) {
+          content.Append(data, 0, remaining);
+          break;
+        }
       }
+      content.Append(data);
     }
   }
 
@@ -2578,6 +2588,23 @@ uint16_t Node::compareDocumentPosition(const Node* other_node,
                                        ShadowTreesTreatment treatment) const {
   if (other_node == this) {
     return kDocumentPositionEquivalent;
+  }
+
+  // Ordinary siblings and direct children already encode their order. Do
+  // not build two ancestor vectors for these common DOM operations.
+  if (other_node && !IsPseudoElement() && !other_node->IsPseudoElement()) {
+    if (nextSibling() == other_node) {
+      return kDocumentPositionFollowing;
+    }
+    if (other_node->nextSibling() == this) {
+      return kDocumentPositionPreceding;
+    }
+    if (other_node->parentNode() == this) {
+      return kDocumentPositionFollowing | kDocumentPositionContainedBy;
+    }
+    if (parentNode() == other_node) {
+      return kDocumentPositionPreceding | kDocumentPositionContains;
+    }
   }
 
   const auto* attr1 = DynamicTo<Attr>(this);

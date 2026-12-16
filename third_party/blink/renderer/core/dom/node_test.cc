@@ -77,6 +77,32 @@ class NodeTest : public EditingTestBase {
   }
 };
 
+TEST_F(NodeTest, BoundedTextContentAcrossNodes) {
+  SetBodyContent("<div id=t>ab<span>cdef</span>g</div>"
+                 "<div id=b><br><br>x</div>");
+  Node* t = GetElementById("t");
+  EXPECT_TRUE(t->textContent(false, nullptr, 0).empty());
+  EXPECT_EQ("ab", t->textContent(false, nullptr, 2));
+  EXPECT_EQ("abcd", t->textContent(false, nullptr, 4));
+  EXPECT_EQ("abcdefg", t->textContent());
+  EXPECT_EQ("\n", GetElementById("b")->textContent(true, nullptr, 1));
+}
+
+TEST_F(NodeTest, LocalDocumentPosition) {
+  SetBodyContent("<div id=p><b id=a></b><i id=b></i><u id=c></u></div>");
+  Node* p = GetElementById("p");
+  Node* a = GetElementById("a");
+  Node* b = GetElementById("b");
+  Node* c = GetElementById("c");
+  EXPECT_EQ(Node::kDocumentPositionFollowing, a->compareDocumentPosition(b));
+  EXPECT_EQ(Node::kDocumentPositionPreceding, b->compareDocumentPosition(a));
+  EXPECT_EQ(Node::kDocumentPositionFollowing, a->compareDocumentPosition(c));
+  EXPECT_EQ(Node::kDocumentPositionFollowing | Node::kDocumentPositionContainedBy,
+            p->compareDocumentPosition(a));
+  EXPECT_EQ(Node::kDocumentPositionPreceding | Node::kDocumentPositionContains,
+            a->compareDocumentPosition(p));
+}
+
 TEST_F(NodeTest, canStartSelection) {
   const char* body_content =
       "<a id=one href='http://www.msn.com'>one</a><b id=two>two</b>";
