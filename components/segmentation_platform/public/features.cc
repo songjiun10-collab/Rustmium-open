@@ -11,9 +11,10 @@
 
 namespace segmentation_platform::features {
 
+// Rustmium: AI feature off (memory and privacy).
 BASE_FEATURE(kSegmentationPlatformFeature,
              "SegmentationPlatform",
-             base::FEATURE_ENABLED_BY_DEFAULT);
+             base::FEATURE_DISABLED_BY_DEFAULT);
 
 BASE_FEATURE(kSegmentationPlatformUkmEngine,
 

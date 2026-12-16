@@ -430,7 +430,8 @@ AimEligibilityService::RegisterEligibilityChangedCallback(
 }
 
 bool AimEligibilityService::IsServerEligibilityEnabled() const {
-  return base::FeatureList::IsEnabled(omnibox::kAimServerEligibilityEnabled);
+  // Rustmium: never asks google.com/async/folae whether this person may use Google's AI mode.
+  return false;
 }
 
 bool AimEligibilityService::IsAimAllowedByDse() const {
@@ -1111,6 +1112,10 @@ void AimEligibilityService::ScheduleServerEligibilityRequest(
 void AimEligibilityService::StartServerEligibilityRequest(
     RequestSource request_source,
     const std::string& locale) {
+  // Rustmium: no request to google.com/async/folae from any path, including the debug one.
+  if (!IsServerEligibilityEnabled()) {
+    return;
+  }
   if (IsManualOverrideActive() && request_source != RequestSource::kUser) {
     return;
   }

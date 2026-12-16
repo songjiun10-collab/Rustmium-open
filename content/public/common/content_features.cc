@@ -1283,7 +1283,13 @@ BASE_FEATURE(kDisableProcessReuse, base::FEATURE_DISABLED_BY_DEFAULT);
 // Controls whether SpareRenderProcessHostManager tries to always have a warm
 // spare renderer process around for the most recently requested BrowserContext.
 // This feature is only consulted in site-per-process mode.
-BASE_FEATURE(kSpareRendererForSitePerProcess, base::FEATURE_ENABLED_BY_DEFAULT);
+//
+// Rustmium: off. A warm spare is a whole renderer's worth of RSS (about 70MB on
+// macOS here) held for a first-navigation head start. Rustmium is for browsers that open and close
+// page views constantly -- one per space, plus mini windows -- so the spare is
+// usually for a BrowserContext that is already gone. The cost of a cold start
+// is one process launch on the navigation that actually happens.
+BASE_FEATURE(kSpareRendererForSitePerProcess, base::FEATURE_DISABLED_BY_DEFAULT);
 
 // Controls whether site isolation should use origins instead of scheme and
 // eTLD+1.

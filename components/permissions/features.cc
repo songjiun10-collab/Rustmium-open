@@ -34,7 +34,8 @@ BASE_FEATURE(kPermissionElementPromptPositioning,
 // Enables heuristic auto-grant for permissions.
 BASE_FEATURE(kPermissionHeuristicAutoGrant, base::FEATURE_DISABLED_BY_DEFAULT);
 
-BASE_FEATURE(kPermissionPredictionsV2, base::FEATURE_ENABLED_BY_DEFAULT);
+// Rustmium: AI feature off (memory and privacy).
+BASE_FEATURE(kPermissionPredictionsV2, base::FEATURE_DISABLED_BY_DEFAULT);
 
 BASE_FEATURE(kPermissionsAIv4, base::FEATURE_DISABLED_BY_DEFAULT);
 
@@ -43,11 +44,13 @@ BASE_FEATURE(kPermissionsAIP92, base::FEATURE_ENABLED_BY_DEFAULT);
 BASE_FEATURE(kPermissionsAILikelihoodOrRelevance,
              base::FEATURE_DISABLED_BY_DEFAULT);
 
+// Rustmium: AI feature off (memory and privacy).
 BASE_FEATURE(kPermissionOnDeviceNotificationPredictions,
-             base::FEATURE_ENABLED_BY_DEFAULT);
+             base::FEATURE_DISABLED_BY_DEFAULT);
 
+// Rustmium: AI feature off (memory and privacy).
 BASE_FEATURE(kPermissionOnDeviceGeolocationPredictions,
-             base::FEATURE_ENABLED_BY_DEFAULT);
+             base::FEATURE_DISABLED_BY_DEFAULT);
 
 BASE_FEATURE(kPermissionPromiseLifetimeModulationAndroid,
              base::FEATURE_ENABLED_BY_DEFAULT);

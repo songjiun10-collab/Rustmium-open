@@ -12,7 +12,7 @@ namespace passage_embeddings {
 
 namespace {
 
-constexpr auto enabled_by_default_desktop_only =
+[[maybe_unused]] constexpr auto enabled_by_default_desktop_only =
 #if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS)
     base::FEATURE_DISABLED_BY_DEFAULT;
 #else
@@ -21,9 +21,11 @@ constexpr auto enabled_by_default_desktop_only =
 
 }  // namespace
 
-BASE_FEATURE(kPassageEmbedder, enabled_by_default_desktop_only);
+// Rustmium: AI feature off (memory and privacy).
+BASE_FEATURE(kPassageEmbedder, base::FEATURE_DISABLED_BY_DEFAULT);
 
-BASE_FEATURE(kPDFEmbeddingsGeneration, enabled_by_default_desktop_only);
+// Rustmium: AI feature off (memory and privacy).
+BASE_FEATURE(kPDFEmbeddingsGeneration, base::FEATURE_DISABLED_BY_DEFAULT);
 
 #if BUILDFLAG(IS_ANDROID)
 const base::FeatureParam<int> kPassageEmbedderMinRequiredRamMb(

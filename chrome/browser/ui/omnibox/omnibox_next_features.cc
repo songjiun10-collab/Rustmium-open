@@ -51,7 +51,8 @@ BASE_FEATURE(kWebUIOmniboxPopup, ENABLED);
 
 // If enabled, Omnibox popup will transition to AI-Mode with the compose-box
 // panel taking up the whole of the popup, covering the location bar completely.
-BASE_FEATURE(kWebUIOmniboxAimPopup, ENABLED);
+// Rustmium: AI feature off (memory and privacy).
+BASE_FEATURE(kWebUIOmniboxAimPopup, base::FEATURE_DISABLED_BY_DEFAULT);
 
 // If enabled, the Omnibox Popup will enable a different UI state when on a
 // webpage.

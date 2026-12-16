@@ -1037,8 +1037,10 @@ BASE_FEATURE_PARAM(bool,
                    "ignore_ip_matching_when_finding_existing_sessions",
                    false);
 
+// Rustmium: on, so a network whose DNS is its own router (most home and public Wi-Fi) still gets encrypted DNS.
+// Lookups fall back to the network's own DNS when the encrypted one fails, so local names keep working.
 BASE_FEATURE(kDohFallbackAllowedWithLocalNameservers,
-             base::FEATURE_DISABLED_BY_DEFAULT);
+             base::FEATURE_ENABLED_BY_DEFAULT);
 
 BASE_FEATURE(kAddAutomaticWithDohFallbackMode,
              base::FEATURE_ENABLED_BY_DEFAULT);

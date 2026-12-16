@@ -188,7 +188,8 @@ CreateQueryControllerConfigParams() {
   return config_params;
 }
 
-BASE_FEATURE(kNtpComposebox, base::FEATURE_ENABLED_BY_DEFAULT);
+// Rustmium: AI feature off (memory and privacy).
+BASE_FEATURE(kNtpComposebox, base::FEATURE_DISABLED_BY_DEFAULT);
 
 const base::FeatureParam<std::string> kConfigParam(&kNtpComposebox,
                                                    "NtpComposeboxConfigParam",

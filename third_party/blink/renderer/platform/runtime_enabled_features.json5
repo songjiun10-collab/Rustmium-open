@@ -3829,6 +3829,8 @@
     },
     {
       name: "GlobalPrivacyControlForce",
+      // Rustmium sends Global Privacy Control (Sec-GPC: 1) on every request.
+      status: "stable",
     },
     {
       name: "GraphemeClusterBoundsCheck",
