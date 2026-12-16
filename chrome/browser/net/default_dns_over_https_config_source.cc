@@ -40,8 +40,9 @@ void DefaultDnsOverHttpsConfigSource::RegisterPrefs(
     PrefRegistrySimple* registry) {
   registry->RegisterStringPref(prefs::kDnsOverHttpsMode, std::string());
   registry->RegisterStringPref(prefs::kDnsOverHttpsTemplates, std::string());
+  // Rustmium: on by default, so lookups on public Wi-Fi are encrypted too.
   registry->RegisterBooleanPref(prefs::kDnsOverHttpsAutomaticModeFallbackToDoh,
-                                false);
+                                true);
 #if BUILDFLAG(IS_CHROMEOS)
   registry->RegisterStringPref(
       ash::prefs::kDnsOverHttpsEffectiveTemplatesChromeOS, std::string());

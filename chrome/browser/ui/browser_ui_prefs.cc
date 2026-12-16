@@ -155,8 +155,11 @@ void RegisterBrowserUserPrefs(user_prefs::PrefRegistrySyncable* registry) {
   registry->RegisterBooleanPref(prefs::kPrintPreviewUseSystemDefaultPrinter,
                                 false);
 #endif
-  registry->RegisterStringPref(prefs::kWebRTCIPHandlingPolicy,
-                               blink::kWebRTCIPHandlingDefault);
+  // Rustmium: WebRTC uses only the public interface, so a page cannot read the
+  // local network addresses.
+  registry->RegisterStringPref(
+      prefs::kWebRTCIPHandlingPolicy,
+      blink::kWebRTCIPHandlingDefaultPublicInterfaceOnly);
   registry->RegisterListPref(prefs::kWebRTCIPHandlingUrl, base::ListValue());
   registry->RegisterBooleanPref(prefs::kWebRTCPostQuantumKeyAgreement, false);
   registry->RegisterStringPref(prefs::kWebRTCUDPPortRange, std::string());
@@ -225,8 +228,9 @@ void RegisterBrowserUserPrefs(user_prefs::PrefRegistrySyncable* registry) {
   registry->RegisterBooleanPref(
       prefs::kHttpsOnlyModeEnabled, false,
       user_prefs::PrefRegistrySyncable::SYNCABLE_PREF);
+  // Rustmium: HTTPS-First (balanced) is on by default.
   registry->RegisterBooleanPref(
-      prefs::kHttpsFirstBalancedMode, false,
+      prefs::kHttpsFirstBalancedMode, true,
       user_prefs::PrefRegistrySyncable::SYNCABLE_PREF);
   registry->RegisterBooleanPref(prefs::kHttpsFirstModeBundleToastQueued, false);
   registry->RegisterBooleanPref(

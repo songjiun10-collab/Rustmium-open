@@ -145,14 +145,12 @@ bool ShouldUseDohFallback(net::SecureDnsMode secure_dns_mode,
     return false;
   }
 
-  // Automatic-mode DoH fallback is not currently launched, though its
-  // underlying resolver plumbing remains in place. Ignore
-  // `doh_config_source.AutomaticModeFallbackToDohEnabled()` so any stale pref
-  // values persisted in local state are not honored while there is no settings
-  // UI to change them.
-  // TODO(crbug.com/586589235): Clean up or re-gate the dormant automatic-mode
-  // DoH fallback plumbing.
-  return false;
+  // If the feature is enabled then return the boolean value of the pref.
+  // DoH fallback is a new setting introduced in the Bundled Security Settings
+  // for Secure DNS. If the new UI is enabled to make the setting available,
+  // then just check user choice in the pref.
+  // Rustmium: the person's choice (on by default) applies without waiting for the Bundled Security Settings UI.
+  return doh_config_source.AutomaticModeFallbackToDohEnabled();
 }
 
 // For insecure DNS resolution in Chrome, enables the usage of platform DNS
@@ -313,7 +311,8 @@ std::vector<net::IPEndPoint>
 StubResolverConfigReader::GetFallbackDohNameservers() {
   // Note, if this has multiple nameservers we could randomize the entries
   // here so that Chrome can split load across startups.
-  return {net::IPEndPoint(net::IPAddress(8, 8, 8, 8),
+  // Rustmium: Cloudflare (1.1.1.1), not Google Public DNS, so encrypted lookups do not go to Google.
+  return {net::IPEndPoint(net::IPAddress(1, 1, 1, 1),
                           net::dns_protocol::kDefaultPort)};
 }
 
