@@ -256,9 +256,12 @@ ManagedValueStoreCache::ManagedValueStoreCache(
   extension_tracker_ =
       std::make_unique<ExtensionTracker>(&profile, policy_domain_);
 
-  if (policy_service_->IsInitializationComplete(policy_domain_)) {
-    OnPolicyServiceInitialized(policy_domain_);
-  }
+  // Rustmium: serve managed storage immediately instead of waiting for the policy
+  // service to report initialization. A policy service that never reports
+  // ready hangs chrome.storage.managed forever, which blocks extensions that
+  // await it during startup (uBlock Origin). Policy updates still arrive
+  // through OnPolicyUpdated() once the service loads them.
+  OnPolicyServiceInitialized(policy_domain_);
 }
 
 ManagedValueStoreCache::~ManagedValueStoreCache() {

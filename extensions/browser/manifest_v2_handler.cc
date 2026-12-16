@@ -114,7 +114,10 @@ bool ShouldDisableLegacyExtensions() {
     return false;
   }
 
-  return true;
+  // Rustmium: keep Manifest V2 extensions (uBlock Origin and others) working.
+  // Upstream disables every MV2 extension from this point; this fork supports
+  // them as a first-class feature instead.
+  return false;
 }
 
 }  // namespace
