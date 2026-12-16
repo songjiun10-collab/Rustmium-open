@@ -330,6 +330,16 @@ void SetFlags(IsolateHolder::ScriptMode mode,
     SetV8Flags("--use_strict");
   }
 
+  // Rustmium: halve the young generation. V8 sizes each desktop semi-space at
+  // 32MB and the new-large-object space from that too, so an isolate that has
+  // warmed up holds roughly 96MB of young-generation address space for
+  // survivors alone. Every page is its own renderer, so this is paid
+  // per live page. V8 grows the new space adaptively below this cap, so pages
+  // that do not allocate much never reach it; allocation-heavy pages pay a few
+  // more scavenges (measured ~13% on a pure-allocation microbenchmark, far
+  // less in real pages). --js-flags is applied below and can override it.
+  SetV8Flags("--max-semi-space-size=16");
+
   // Apply any --js-flags explicitly specified by the caller.
   if (!js_command_line_flags.empty()) {
     std::vector<std::string_view> flag_list = base::SplitStringPiece(

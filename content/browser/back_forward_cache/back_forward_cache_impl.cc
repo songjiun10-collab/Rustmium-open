@@ -77,9 +77,10 @@ class RenderProcessHostInternalObserver;
 //  - desktop: https://crbug.com/1291435.
 //  - android: https://crbug.com/1395281.
 BASE_FEATURE(kBackForwardCacheSize, base::FEATURE_ENABLED_BY_DEFAULT);
-// Sets BackForwardCache cache_size=6.
+// Rustmium: cap BackForwardCache at 2 entries (down from 6) to cut per-tab/space
+// memory while keeping instant back/forward for recent navigations.
 const base::FeatureParam<int> kBackForwardCacheSizeCacheSize{
-    &kBackForwardCacheSize, "cache_size", 6};
+    &kBackForwardCacheSize, "cache_size", 2};
 // Disables EnforceCacheSizeLimitInternal() with foreground_cache_size=0, as
 // the BFCachePolicy manager takes care of pruning for foreground tabs as well.
 const base::FeatureParam<int> kBackForwardCacheSizeForegroundCacheSize{

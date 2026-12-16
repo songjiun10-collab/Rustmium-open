@@ -63,10 +63,11 @@ LogSeverity GetDumpSeverity() {
 #if defined(OFFICIAL_BUILD)
   return DCHECK_IS_ON() ? LOGGING_DCHECK : LOGGING_ERROR;
 #else
-  // Crash outside official builds (outside user-facing builds) to detect
-  // invariant violations early in release-build testing like fuzzing, etc.
-  // These should eventually be migrated to fatal CHECKs.
-  return LOGGING_FATAL;
+  // Rustmium: its release builds are not OFFICIAL_BUILD, and people use them. A
+  // DUMP_WILL_BE_* check is "should not happen, but survivable" (e.g. a keywords
+  // DB written while a feature was on, read after it is off); upstream only
+  // crashes on it to catch bugs in testing. Behave like an official build.
+  return DCHECK_IS_ON() ? LOGGING_DCHECK : LOGGING_ERROR;
 #endif
 }
 
