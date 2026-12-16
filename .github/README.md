@@ -45,6 +45,11 @@ gn gen out/Release --args='is_debug=false'
 autoninja -C out/Release chrome
 ```
 
+## Contributing
+
+Pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). A change is built as part of Halo before it
+lands here, with you credited as co-author. Report vulnerabilities privately: [SECURITY.md](SECURITY.md).
+
 ## License
 
 Chromium's BSD-style license ([LICENSE](../LICENSE)), the same as upstream.
