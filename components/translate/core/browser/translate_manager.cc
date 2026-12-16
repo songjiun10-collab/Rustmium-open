@@ -1075,6 +1075,15 @@ void TranslateManager::FilterAutoTranslate(
     TranslateTriggerDecision* decision,
     TranslatePrefs* translate_prefs,
     std::string_view page_language_code) {
+  // Rustmium: a page changes language only when the person picks Translate page
+  // (triggered_from_menu) — never on its own from a saved preference, the
+  // ranker, or following a link from a translated page. The decision may
+  // still offer translation; it just cannot run it. A forced target language
+  // from the command line still applies downstream.
+  if (!decision->will_force_auto_translate()) {
+    decision->PreventAutoTranslate();
+    return;
+  }
   // If auto translate is not enabled for the translate manager, prevent auto
   // translation and return early.
   if (!enable_auto_translate_ || decision->will_force_auto_translate()) {
